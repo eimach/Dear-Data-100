@@ -41,5 +41,7 @@ void setup() {
 
 
 void draw() {
-
+  for (Race race : races){
+    race.display();
+  }
 }

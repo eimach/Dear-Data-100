@@ -13,6 +13,13 @@ class Race
             isDNF = true;
         }
     }
+    
+    void display(){
+        fill(255,0,128);
+        circle(15,15,10);
+    }
+
+
 
     void pickShape(){
         if ((dnfCount >= 0) && (dnfCount < 3)){

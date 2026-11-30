@@ -17,7 +17,7 @@ Race No.,Game,Date,Race Series,Track,No. of DNFs,Lap 1 Start Position,Race Final
 16,iRacing,01/11/26,BMW M2 Cup,Okayama International Short,1,6,6,0,No
 17,iRacing,01/11/26,BMW M2 Cup,Okayama International Short,3,10,7,3,No
 18,iRacing,01/11/26,BMW M2 Cup,Okayama International Short,4,9,5,4,No
-19,Le Mans Ultimate,02/11/26,Mclaren LMGT3/Logitech Mclaren G Challenge,Monza,1,19,18,1,No
+19,Le Mans Ultimate,02/11/26,Logitech Mclaren G Challenge,Monza,1,19,18,1,No
 20,Le Mans Ultimate,02/11/26,Logitech Mclaren G Challenge,Monza,5,20,17,3,Yes
 21,Le Mans Ultimate,03/11/26,LMGT3 Fixed,Monza,8,14,17,-3,Yes
 22,Le Mans Ultimate,03/11/26,LMGT3 Fixed,Monza,4,17,16,1,No
@@ -59,23 +59,23 @@ Race No.,Game,Date,Race Series,Track,No. of DNFs,Lap 1 Start Position,Race Final
 58,Le Mans Ultimate,21/11/26,LMGT3 Fixed,Sebring,6,14,2,12,No
 59,Le Mans Ultimate,21/11/26,LMGT3 Fixed,Sebring,6,13,5,8,No
 60,Le Mans Ultimate,22/11/26,LMGT3 Fixed,Sebring,5,15,6,9,No
-61,,,,,,,,0,No
-62,,,,,,,,0,No
-63,,,,,,,,0,No
-64,,,,,,,,0,No
-65,,,,,,,,0,No
-66,,,,,,,,0,No
-67,,,,,,,,0,No
-68,,,,,,,,0,No
-69,,,,,,,,0,No
-70,,,,,,,,0,No
-71,,,,,,,,0,No
-72,,,,,,,,0,No
-73,,,,,,,,0,No
-74,,,,,,,,0,No
-75,,,,,,,,0,No
-76,,,,,,,,0,No
-77,,,,,,,,0,No
+61,Le Mans Ultimate,23/11/26,LMGT3 Fixed,Sebring,3,14,6,8,No
+62,Le Mans Ultimate,24/11/26,LMGT3 Fixed,Le Mans,7,19,12,7,No
+63,Le Mans Ultimate,24/11/26,LMGT3 Fixed,Le Mans,5,17,13,4,No
+64,Le Mans Ultimate,24/11/26,LMGT3 Fixed,Le Mans,6,19,9,10,No
+65,Le Mans Ultimate,24/11/26,LMGT3 Fixed,Le Mans,3,19,15,4,No
+66,Le Mans Ultimate,25/11/26,LMGT3 Fixed,Le Mans,2,15,18,-3,No
+67,Le Mans Ultimate,25/11/26,LMGT3 Fixed,Le Mans,7,16,6,10,No
+68,Le Mans Ultimate,25/11/26,LMGT3 Fixed,Le Mans,4,15,9,6,No
+69,Le Mans Ultimate,26/11/26,LMGT3 Fixed,Le Mans,6,17,11,6,No
+70,Le Mans Ultimate,26/11/26,LMGT3 Fixed,Le Mans,3,14,12,2,No
+71,Le Mans Ultimate,26/11/26,LMGT3 Fixed,Le Mans,1,12,15,-3,No
+72,Le Mans Ultimate,26/11/26,LMGT3 Fixed,Le Mans,5,19,12,7,No
+73,Le Mans Ultimate,28/11/26,LMGT3 Fixed,Le Mans,3,19,14,5,No
+74,Le Mans Ultimate,28/11/26,LMGT3 Fixed,Le Mans,3,20,17,3,No
+75,Le Mans Ultimate,28/11/26,LMGT3 Fixed,Le Mans,5,14,10,4,No
+76,Le Mans Ultimate,28/11/26,LMGT3 Fixed,Le Mans,4,13,10,3,No
+77,Le Mans Ultimate,28/11/26,LMGT3 Fixed,Le Mans,2,14,13,1,No
 78,,,,,,,,0,No
 79,,,,,,,,0,No
 80,,,,,,,,0,No

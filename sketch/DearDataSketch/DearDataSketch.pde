@@ -1,4 +1,9 @@
 Table table;
+ArrayList<Race> races = new ArrayList<Race>();
+// notes on design: shape is determined by dnfCount, colour is determined by overall position change, races where DNF is true will become something unique (filled in?)
+
+
+
 
 // checks if the row is empty based on empty string in the columns "race final position" or "no of dnfs"
 boolean isRaceEmpty(TableRow row){
@@ -11,6 +16,8 @@ boolean isRaceEmpty(TableRow row){
 void setup() {
   size(1000,800);
   background(200);
+  // frameRate(60); irrelevant for now
+  textAlign(CENTER);
   table = loadTable("data.csv", "header");
 
   // println(table.getRowCount());
@@ -23,10 +30,16 @@ void setup() {
     if (isRaceEmpty(row)){
       continue;
     }
-    println(row.getString("Race No."));
+    Race a = new Race(row);
+    races.add(a);
+    println("Race No: " + row.getString("Race No.") + " DNF Count: " + a.dnfCount + " Position Change: " + a.positionChange + " Did I DNF: " + a.isDNF);
+
+    // println(row.getString("Race No."));
   }
+
 }
 
 
 void draw() {
+
 }

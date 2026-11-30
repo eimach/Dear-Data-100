@@ -6,10 +6,12 @@ class Race
     // int startPosition;       for later use
     // int finalPosition;        for later use
 
-    Race(TableRow values){
-        isDNF = false;
-        int dnfCount = row.getString("No. of DNFs");
-        int positionChange = row.getString("Overall Position Change");
+    Race(TableRow row){
+        dnfCount = row.getInt("No. of DNFs");
+        positionChange = row.getInt("Overall Position Change");
+        if (row.getString("DNF?").equals("Yes")){
+            isDNF = true;
+        }
     }
 
     void pickShape(){

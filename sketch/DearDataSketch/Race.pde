@@ -14,9 +14,9 @@ class Race
         }
     }
     
-    void display(){
+    void display(float x, float y, float diameterSize){
         fill(255,0,128);
-        circle(15,15,10);
+        circle(x,y,diameterSize);
     }
 
 

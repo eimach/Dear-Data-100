@@ -33,7 +33,7 @@ void setup() {
 void draw() {  
   int margin = 25;
   int gridStartX = margin; // start point of grid from left
-  int gridStartY = 100; // start point of grid from top
+  int gridStartY = 75; // start point of grid from top
   int gridWidth = width - (margin * 2);
   int gridHeight = height - gridStartY - margin;
   int noOfColumns = ceil(sqrt(races.size()));
@@ -47,7 +47,6 @@ void draw() {
     int column = i % noOfColumns;
     float raceX = gridStartX + (column * cellWidth) + (cellWidth / 2);
     float raceY = gridStartY + (row * cellHeight) + (cellHeight / 2);
-    currentRace.display(raceX, raceY, (0.7 * min(cellWidth, cellHeight)));
-    println(i +  " " + row + " " + column);
+    currentRace.display(raceX, raceY, (0.6 * min(cellWidth, cellHeight)));
   }
 }

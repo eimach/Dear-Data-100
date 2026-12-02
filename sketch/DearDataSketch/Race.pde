@@ -15,28 +15,37 @@ class Race
     }
     
     void display(float x, float y, float diameterSize){
-        fill(255,0,128);
-        circle(x,y,diameterSize);
+        fill(255,0,128); // replace with pickColour()
+        pickShape(x, y, diameterSize);
     }
 
+    void pickShape(float x, float y , float shapeSize){
+        float scaler;
 
-
-    void pickShape(){
-        if ((dnfCount >= 0) && (dnfCount < 3)){
-            return;
-            // draw circle
-        }
-        else if ((dnfCount >= 3) && (dnfCount < 6)){
-            return;
-            // draw triangle
-        }
-        else if ((dnfCount >=6) && (dnfCount < 9)){
-            return;
-            // draw square
-        }
-        else if ((dnfCount >= 9) && (dnfCount < 20)){ // 20 should never happen but need a constraint
-            return;
+        if (dnfCount >= 9){
+            scaler = shapeSize * 0.9;
+            circle(x, y, scaler);
             // draw cross
         }
+        else if (dnfCount >=6){
+            scaler = shapeSize * 0.8;
+            circle(x, y, scaler);
+            // draw square
+        }
+         else if (dnfCount >= 3){
+            scaler = shapeSize * 0.65;
+            circle(x, y, scaler);
+            // draw triangle
+        }
+        else {
+            scaler = shapeSize * 0.55;
+            circle(x, y, scaler);
+            // draw circle
+        }
+       
+    }
+
+    void pickColour(){
+        // if positionChange >= x, colour = y etc etc.
     }
 }

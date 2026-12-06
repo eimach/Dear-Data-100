@@ -21,20 +21,26 @@ class Race
 
     void pickShape(float x, float y , float shapeSize){
         float scaler;
+        noFill();
+        strokeWeight(4);
 
         if (dnfCount >= 9){
-            scaler = shapeSize * 0.9;
-            circle(x, y, scaler);
+            scaler = shapeSize * 0.865;
+            float w = scaler / 2;
+            line(x-w,y-w, x+w, y+w);
+            line(x+w, y-w, x-w, y+w);
             // draw cross
         }
         else if (dnfCount >=6){
+            rectMode(CENTER);
             scaler = shapeSize * 0.8;
-            circle(x, y, scaler);
+            square(x, y, scaler);
             // draw square
         }
          else if (dnfCount >= 3){
-            scaler = shapeSize * 0.65;
-            circle(x, y, scaler);
+            scaler = shapeSize * 0.72;
+            float q = scaler / 2;
+            triangle(x-q, y+q, x,y-q,x+q,y+q);
             // draw triangle
         }
         else {

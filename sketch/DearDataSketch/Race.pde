@@ -25,16 +25,20 @@ class Race
         strokeWeight(4);
 
         if (dnfCount >= 9){
+            push();
             scaler = shapeSize * 0.865;
             float w = scaler / 2;
             line(x-w,y-w, x+w, y+w);
             line(x+w, y-w, x-w, y+w);
+            pop();
             // draw cross
         }
         else if (dnfCount >=6){
+            push();
             rectMode(CENTER);
             scaler = shapeSize * 0.8;
             square(x, y, scaler);
+            pop();
             // draw square
         }
          else if (dnfCount >= 3){

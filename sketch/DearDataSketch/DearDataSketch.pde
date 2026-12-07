@@ -28,10 +28,10 @@ void setup() {
     Race a = new Race(row);
     races.add(a);
   }
-  drawTitle();
 }
 
 void draw() {  
+  drawTitle();
   int margin = 25;
   int gridStartX = margin; // start point of grid from left
   int gridStartY = 75; // start point of grid from top

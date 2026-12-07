@@ -28,6 +28,7 @@ void setup() {
     Race a = new Race(row);
     races.add(a);
   }
+  drawTitle();
 }
 
 void draw() {  
@@ -49,4 +50,19 @@ void draw() {
     float raceY = gridStartY + (row * cellHeight) + (cellHeight / 2);
     currentRace.display(raceX, raceY, (0.6 * min(cellWidth, cellHeight)));
   }
+}
+
+void drawTitle(){
+  push();
+  PFont lato;
+  lato = createFont("Lato-Regular.ttf",32);
+  String title = "Measure of DNFs and Position Change Across 100 Races";
+  int midX = (width - 15 * 2) / 2;
+  int y = 50;
+  textAlign(CENTER);
+  fill(255,230,240);
+  textSize(32);
+  textFont(lato);
+  text(title, midX, y);
+  pop();
 }

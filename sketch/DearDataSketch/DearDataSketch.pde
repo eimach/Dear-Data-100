@@ -16,7 +16,7 @@ boolean isRaceEmpty(TableRow row){
 void setup() {
   noLoop();
   size(1000,800);
-  background(200);
+  background(64); // maybe have on keyPressed, cycle through the tracks (either a picture of the track map or a birds eye picture)
   // frameRate(60); irrelevant for now
   textAlign(CENTER);
   table = loadTable("data.csv", "header");

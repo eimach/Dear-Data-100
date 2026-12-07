@@ -15,8 +15,11 @@ class Race
     }
     
     void display(float x, float y, float diameterSize){
-        fill(255,0,128); // replace with pickColour()
+        // fill(255,0,128); // replace with pickColour()
+        push();
+        pickColour();
         pickShape(x, y, diameterSize);
+        pop();
     }
 
     void pickShape(float x, float y , float shapeSize){
@@ -56,6 +59,29 @@ class Race
     }
 
     void pickColour(){
+        // using a diverging purple-white-green colour pallete, purple = negative, white = 0, green = positive
         // if positionChange >= x, colour = y etc etc.
+        if (positionChange < 0){
+            // purple
+            float a = map(positionChange, -4, 0, 0, 1);
+            // color from = color(175,141,195);
+            color from = color(140, 85, 173);
+            color to = color (250,250,250);
+            color negColour = lerpColor(from, to, a);
+            stroke(negColour);
+        }
+        else if (positionChange == 0){
+            stroke(255,255,255);
+            // white
+        }
+        else if (positionChange > 0){
+            float b = map(positionChange, 0, 13, 0, 1);
+            color from = color(255,255,255);
+            // color to = color(127,191,123);
+            color to = color(67, 196, 59);
+            color posiColour = lerpColor(from, to, b);
+            stroke(posiColour);
+            // green
+        }
     }
 }

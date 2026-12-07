@@ -24,12 +24,16 @@ class Race
 
     void pickShape(float x, float y , float shapeSize){
         float scaler;
+        if (isDNF){
+            fill(pickColour(), 70);
+        } else {
         noFill();
+       }
         strokeWeight(4);
 
         if (dnfCount >= 9){
             push();
-            scaler = shapeSize * 0.865;
+            scaler = shapeSize * 0.825;
             float w = scaler / 2;
             line(x-w,y-w, x+w, y+w);
             line(x+w, y-w, x-w, y+w);
@@ -51,14 +55,14 @@ class Race
             // draw triangle
         }
         else {
-            scaler = shapeSize * 0.55;
+            scaler = shapeSize * 0.65;
             circle(x, y, scaler);
             // draw circle
         }
        
     }
 
-    void pickColour(){
+    color pickColour(){
         // using a diverging purple-white-green colour pallete, purple = negative, white = 0, green = positive
         // if positionChange >= x, colour = y etc etc.
         if (positionChange < 0){
@@ -69,9 +73,12 @@ class Race
             color to = color (220, 204, 230);
             color negColour = lerpColor(from, to, a);
             stroke(negColour);
+            return negColour;
         }
         else if (positionChange == 0){
-            stroke(255,255,255);
+            color zeroColour = color(255,255,255);
+            stroke(zeroColour);
+            return zeroColour;
             // white
         }
         else if (positionChange > 0){
@@ -81,7 +88,9 @@ class Race
             color to = color(67, 196, 59);
             color posiColour = lerpColor(from, to, b);
             stroke(posiColour);
+            return posiColour;
             // green
         }
+        return color(255,255,255);
     }
 }

@@ -84,7 +84,6 @@ class Race
         else if (positionChange > 0){
             float b = map(positionChange, 0, 13, 0, 1);
             color from = color(211, 233, 209);
-            // color to = color(127,191,123);
             color to = color(67, 196, 59);
             color posiColour = lerpColor(from, to, b);
             stroke(posiColour);

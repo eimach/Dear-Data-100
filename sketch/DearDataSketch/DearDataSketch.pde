@@ -57,7 +57,7 @@ void drawTitle(){
   PFont lato;
   lato = createFont("Lato-Regular.ttf",32);
   String title = "Measure of DNFs and Position Change Across 100 Races";
-  int midX = (width - 15 * 2) / 2;
+  int midX = (width) / 2;
   int y = 50;
   textAlign(CENTER);
   fill(255,230,240);

@@ -31,6 +31,7 @@ void setup() {
 }
 
 void draw() {  
+  background(32);
   drawTitle();
   int margin = 25;
   int gridStartX = margin; // start point of grid from left
@@ -50,6 +51,7 @@ void draw() {
     float raceY = gridStartY + (row * cellHeight) + (cellHeight / 2);
     currentRace.display(raceX, raceY, (0.6 * min(cellWidth, cellHeight)));
   }
+  drawLegend();
 }
 
 void drawTitle(){
@@ -65,4 +67,83 @@ void drawTitle(){
   textFont(lato);
   text(title, midX, y);
   pop();
+}
+
+void drawLegend(){
+  // rectangle
+  int x = 15;
+  int y = (height / 2) + 30;
+  push();
+  fill(250,210);
+  rectMode(CORNER);
+  rect(x,y,200,300);
+  pop();
+
+  // shapes text
+  push();
+  PFont lato;
+  lato = createFont("Lato-Regular.ttf",32);
+  fill(0);
+  textFont(lato);
+  textSize(16);
+  text("0-2 DNFs = ", x+45, y+30);
+  text("3-5 DNFs = ", x+45, y+60);
+  text("6-8 DNFs = ", x+45, y+90);
+  text("9+ DNFs = ", x+45, y+120);
+  pop();
+
+  // shapes
+  push();
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  circle(x+100,y+24, 16);
+  triangle(x+92, y+61, x+100,y+45,x+108,y+61);
+  rectMode(CENTER);
+  square(x+100, y+83, 16);
+  line(x+92,y+105, x+108, y+121);
+  line(x+108, y+105, x+92, y+121);
+  pop();
+
+  // colour bar
+  int barX = x+20;
+  int barY = y+160;
+
+  push();
+  textFont(lato);
+  textSize(10);
+  fill(0);
+  text("-4", barX, barY-5);
+  text("0", barX+80, barY-5);
+  text("+13", barX+160, barY-5);
+  textSize(14);
+  text("Position Change", barX+80, barY+30);
+  pop();
+  
+
+  push();
+  noFill();
+  strokeWeight(4);
+  rect(barX,barY, 160,15);
+  pop();
+
+  for (int i = 0; i < 40; i++){
+    push();
+    noStroke();
+    float a = map(i, 0, 39, 0, 1);
+    color purpleGrad = lerpColor(color(140, 85, 173), color(220, 204, 230), a);
+    fill(purpleGrad);
+    rect(barX+(2*i), barY,2, 15);
+    pop();
+  }
+  for (int i = 0; i < 40; i++){
+    push();
+    noStroke();
+    float b = map(i, 0, 39, 0, 1);
+    color greenGrad = lerpColor(color(211, 233, 209),color(67, 196, 59), b);
+    fill(greenGrad);
+    rect((barX+80)+(2*i), barY,2,15);
+    pop();
+  }
+
 }

@@ -1,5 +1,8 @@
 Table table;
 ArrayList<Race> races = new ArrayList<Race>();
+boolean showLegend = true;
+boolean showRaceInfo = false;
+int selectedRace = -1;
 
 // notes on design: shape is determined by dnfCount, colour is determined by overall position change, races where DNF is true will become something unique (filled in?)
 
@@ -15,7 +18,7 @@ boolean isRaceEmpty(TableRow row){
 
 void setup() {
   noLoop();
-  size(1000,800);
+  size(1200,800);
   background(32); // maybe have on keyPressed, cycle through the tracks (either a picture of the track map or a birds eye picture)
   // frameRate(60); irrelevant for now
   textAlign(CENTER);
@@ -50,8 +53,22 @@ void draw() {
     float raceX = gridStartX + (column * cellWidth) + (cellWidth / 2);
     float raceY = gridStartY + (row * cellHeight) + (cellHeight / 2);
     currentRace.display(raceX, raceY, (0.6 * min(cellWidth, cellHeight)));
+    if (i == selectedRace){
+      push();
+      noFill();
+      stroke(255);
+      strokeWeight(2);
+      circle(raceX, raceY, (0.95 * min(cellWidth, cellHeight)));
+      pop();
+    }
   }
-  drawLegend();
+  
+  if (showLegend){
+    drawLegend();
+  };
+  if (selectedRace >= 0 && showRaceInfo){
+    drawRaceInfo(races.get(selectedRace));
+  }
 }
 
 void drawTitle(){
@@ -146,4 +163,61 @@ void drawLegend(){
     pop();
   }
 
+  push();
+  textFont(lato);
+  textAlign(CENTER);
+  textSize(10);
+  fill(0);
+  text("Filled in Shape - I was one of the DNFs", barX+80, y+220);
+  textSize(14);
+  text("Press SPACE to toggle Key.", barX+80,y+250);
+  pop();
+
+
+
+}
+
+void keyPressed(){
+  if (key == ' '){
+    showLegend = !showLegend;
+  }
+  else if (key == CODED){
+    if (keyCode == RIGHT){
+      selectedRace = (selectedRace + 1) % races.size();
+    }
+    else if (keyCode == LEFT){
+      selectedRace = selectedRace - 1;
+      if (selectedRace < 0) {
+        selectedRace = races.size() - 1;
+      }
+    }
+    else if (keyCode == DOWN){
+      showRaceInfo = !showRaceInfo;
+    }
+  }
+  redraw();
+}
+
+void drawRaceInfo(Race r){
+  int w = 230;
+  int h = 185;
+  int x = width - w - 15;
+  int y = height - h - 15;
+  String sign = (r.positionChange > 0) ? "+" : "";
+  String dnfText = r.isDNF ? "Yes" : "No";
+
+  push();
+  fill(250,150);
+  rect(x,y,w,h);
+  fill(0);
+  textAlign(LEFT);
+  textSize(16);
+  text("Race " + r.raceNumber, x+15, y+28);
+  textSize(13);
+  text("Track: " + r.trackName, x+15, y+55);
+  text("Start: P" + r.startPosition + "   Finish: P" + r.finalPosition, x+15, y+80);
+  text("Position change: " + sign + r.positionChange, x+15, y+105);
+  text("DNFs in race: " + r.dnfCount, x+15, y+130);
+  text("I DNF'd: " + dnfText, x+15, y+155);
+  pop();
 }

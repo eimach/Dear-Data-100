@@ -3,8 +3,10 @@ class Race
     boolean isDNF;
     int dnfCount;
     int positionChange;
-    // int startPosition;       for later use
-    // int finalPosition;        for later use
+    int startPosition;       
+    int finalPosition;       
+    int raceNumber;
+    String trackName; 
 
     Race(TableRow row){
         dnfCount = row.getInt("No. of DNFs");
@@ -12,6 +14,10 @@ class Race
         if (row.getString("DNF?").equals("Yes")){
             isDNF = true;
         }
+        trackName = row.getString("Track");
+        startPosition = row.getInt("Lap 1 Start Position");
+        finalPosition = row.getInt("Race Final Position");
+        raceNumber = row.getInt("Race No.");
     }
     
     void display(float x, float y, float diameterSize){

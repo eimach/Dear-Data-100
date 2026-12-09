@@ -91,9 +91,9 @@ void drawLegend(){
   int x = 15;
   int y = (height / 2) + 30;
   push();
-  fill(250,210);
+  fill(250,220);
   rectMode(CORNER);
-  rect(x,y,200,300);
+  rect(x,y,200,330);
   pop();
 
   // shapes text
@@ -106,7 +106,7 @@ void drawLegend(){
   text("0-2 DNFs = ", x+45, y+30);
   text("3-5 DNFs = ", x+45, y+60);
   text("6-8 DNFs = ", x+45, y+90);
-  text("9+ DNFs = ", x+45, y+120);
+  text("9+ DNFs = ", x+42, y+120);
   pop();
 
   // shapes
@@ -120,6 +120,13 @@ void drawLegend(){
   square(x+100, y+83, 16);
   line(x+92,y+105, x+108, y+121);
   line(x+108, y+105, x+92, y+121);
+  pop();
+  push();
+  stroke(0);
+  strokeWeight(2);
+  fill(0,70);
+  rectMode(CENTER);
+  square(x+170, y+215,16);
   pop();
 
   // colour bar
@@ -165,12 +172,21 @@ void drawLegend(){
 
   push();
   textFont(lato);
-  textAlign(CENTER);
-  textSize(10);
-  fill(0);
-  text("Filled in Shape - I was one of the DNFs", barX+80, y+220);
+  // textAlign(CENTER);
+  textAlign(LEFT);
   textSize(14);
-  text("Press SPACE to toggle Key.", barX+80,y+250);
+  fill(0);
+  text("Filled in Shape = I DNF'd:", x+5, y+220);
+  // text("Filled in Shape = I DNF'd", barX+80, y+220);
+  textSize(12);
+  text("Press SPACE to toggle Key", x+5,y+250);
+  // text("Press SPACE to toggle Key", barX+80,y+250);
+  textSize(12);
+  text("LEFT/RIGHT arrows to browse races", x+5, y+280);
+  // text("LEFT/RIGHT arrows to browse races", barX+80, y+280);
+  textSize(12);
+  text("DOWN arrow to toggle race info", x+5, y+310);
+  // text("DOWN arrow to toggle race info",barX+80, y+310);
   pop();
 
 
@@ -200,14 +216,14 @@ void keyPressed(){
 
 void drawRaceInfo(Race r){
   int w = 230;
-  int h = 185;
+  int h = 172;
   int x = width - w - 15;
   int y = height - h - 15;
   String sign = (r.positionChange > 0) ? "+" : "";
   String dnfText = r.isDNF ? "Yes" : "No";
 
   push();
-  fill(250,150);
+  fill(250,220);
   rect(x,y,w,h);
   fill(0);
   textAlign(LEFT);
